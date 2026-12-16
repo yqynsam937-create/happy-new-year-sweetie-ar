@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="purple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080711" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="كونٌ صغير من النجوم والثلج، صُنع ليقول: كل عام وأنتِ بخير يا حبيبتي." />
+  <title>كل عام وأنتِ بخير يا حبيبتي ♥</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-intro">
+  <a class="skip-link" href="#hero">تجاوزي إلى المفاجأة</a>
+
+  <!-- ============ شاشة التحميل ============ -->
+  <div id="loader" role="status" aria-label="جارٍ تحميل تجربة سحرية">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-heart" aria-hidden="true">❤</div>
+      <p class="loader-title">قليلٌ من السحر في الطريق</p>
+      <div class="loader-track"><span id="loader-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ طبقات الأجواء ============ -->
+  <div id="aurora" aria-hidden="true">
+    <span class="aurora-blob aurora-1"></span>
+    <span class="aurora-blob aurora-2"></span>
+    <span class="aurora-blob aurora-3"></span>
+    <span class="aurora-pattern"></span>
+    <span class="aurora-grain"></span>
+    <span class="aurora-vignette"></span>
+  </div>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="weather-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ مؤشر الفأرة ============ -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ============ شريط التقدّم ============ -->
+  <div id="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ============ التنقّل ============ -->
+  <header id="site-nav" class="site-nav" aria-label="التنقّل الرئيسي">
+    <a class="nav-brand" href="#hero" aria-label="الصفحة الرئيسية">
+      <span class="brand-heart">❤</span><span class="brand-text">لحبيبتي</span>
+    </a>
+    <button id="nav-toggle" class="nav-toggle" aria-label="فتح قائمة التنقّل" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#hero" class="nav-link is-active">البداية</a>
+      <a href="#letter" class="nav-link">الرسالة</a>
+      <a href="#envelope" class="nav-link">السرّ</a>
+      <a href="#memories" class="nav-link">الذكريات</a>
+      <a href="#countdown" class="nav-link">العدّ</a>
+      <a href="#celebrate" class="nav-link">الاحتفال</a>
+      <a href="#finale" class="nav-link">الأبد</a>
+    </nav>
+  </header>
+
+  <!-- ============ 02 · المشهد الافتتاحي ============ -->
+  <section id="intro" class="intro" aria-label="المقدّمة">
+    <div class="intro-vignette" aria-hidden="true"></div>
+    <div class="intro-content">
+      <p class="intro-kicker">ليلةُ شتاءٍ صُنعت لأجلكِ</p>
+      <div class="intro-divider" aria-hidden="true"><span>✦</span></div>
+      <h1 id="intro-text" class="intro-text">ثمّة سحرٌ ينتظركِ<span class="intro-dots">...</span></h1>
+      <p id="intro-sub" class="intro-sub">أغمضي عينيكِ لحظةً، ثم ادخلي.</p>
+      <button id="intro-button" class="btn btn-primary intro-button" type="button">
+        <span class="btn-glow" aria-hidden="true"></span>
+        <span class="btn-label">افتح مفاجأتكِ <span class="btn-heart">♥</span></span>
+      </button>
+      <p class="intro-footnote">لحظةٌ هادئة... ضعي السمّاعات إن أحببتِ ✦</p>
+    </div>
+    <div class="intro-scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============ التجربة الرئيسية ============ -->
+  <main id="experience">
+
+    <!-- 03 · الواجهة الرئيسية -->
+    <section id="hero" class="section hero" aria-labelledby="hero-title">
+      <div class="hero-arch" aria-hidden="true"></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="section-inner hero-inner">
+        <span class="hero-watermark" aria-hidden="true">✦</span>
+        <div class="hero-year" id="hero-year">✦ <span class="year-number">2026</span> ✦</div>
+
+        <h2 id="hero-title" class="hero-headline" aria-label="كل عام وأنتِ بخير">
+          <span id="headline-line" class="headline-line"></span>
+          <span class="hero-sweep" aria-hidden="true"></span>
+        </h2>
+
+        <div class="sweetie-wrap" id="sweetie-wrap">
+          <div class="sweetie-orbit" aria-hidden="true"></div>
+          <div id="sweetie-word" class="sweetie-word" aria-label="يا حبيبتي، أحبّكِ"></div>
+        </div>
+
+        <div class="hero-rule" aria-hidden="true"><span>❁</span></div>
+        <p class="hero-subtitle">عامٌ جديد... وسببٌ آخر لأحبّكِ أكثر.</p>
+        <p class="hero-for">إلى <span id="recipient-name">حبيبتي</span>، بكل ما في قلبي من حبّ <span aria-hidden="true">✧</span></p>
+
+        <div class="hero-actions">
+          <a href="#letter" class="btn btn-ghost">اقرئي رسالتي <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-hint">✦ المسّي الكلمات، فتتألّق ✦</p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue-line"></span><span class="scroll-cue-text">مرّري للاستكشاف</span></div>
+    </section>
+
+    <!-- 05 · الرسالة -->
+    <section id="letter" class="section section-reveal" aria-labelledby="letter-title">
+      <div class="section-inner">
+        <span class="section-watermark" aria-hidden="true">٠١</span>
+        <header class="section-header">
+          <span class="section-eyebrow">٠١ / همسة</span>
+          <h2 id="letter-title" class="section-title">رسالةٌ من قلبي <span class="title-heart">♥</span></h2>
+          <div class="ornament-divider" aria-hidden="true"></div>
+          <p class="section-subtitle">كلماتٌ أردتُ أن تبقى قريبةً منكِ</p>
+        </header>
+
+        <div class="letter-card glass-card" id="letter-card">
+          <span class="frame-corner frame-tl" aria-hidden="true"></span>
+          <span class="frame-corner frame-tr" aria-hidden="true"></span>
+          <span class="frame-corner frame-bl" aria-hidden="true"></span>
+          <span class="frame-corner frame-br" aria-hidden="true"></span>
+          <div class="letter-card-stars" aria-hidden="true"></div>
+          <div class="letter-glow" aria-hidden="true"></div>
+          <div class="letter-card-head">
+            <span class="letter-ornament" aria-hidden="true">✧ ───── ❁ ───── ✧</span>
+            <div class="letter-beating-heart" aria-hidden="true">❤</div>
+          </div>
+          <p id="arabic-message" class="arabic-message" lang="ar" dir="rtl"></p>
+          <div class="letter-card-foot" aria-hidden="true"><span>✧ ───── ❁ ───── ✧</span></div>
+          <button id="letter-skip" class="letter-skip" type="button">اضغطي لقراءتها كاملة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · المغلّف ثلاثي الأبعاد -->
+    <section id="envelope" class="section section-reveal" aria-labelledby="envelope-title">
+      <div class="section-inner">
+        <span class="section-watermark" aria-hidden="true">٠٢</span>
+        <header class="section-header">
+          <span class="section-eyebrow">٠٢ / شيءٌ مخبّأ</span>
+          <h2 id="envelope-title" class="section-title">لديكِ رسالةٌ سرّية <span class="title-heart">❦</span></h2>
+          <div class="ornament-divider" aria-hidden="true"></div>
+          <p class="section-subtitle">خبّأتُ لكِ مزيداً من الحبّ في الداخل</p>
+        </header>
+
+        <div class="envelope-scene" id="envelope-scene">
+          <div class="envelope-halo" aria-hidden="true"></div>
+          <div class="envelope" id="envelope-3d">
+            <div class="env-back" aria-hidden="true"></div>
+            <div class="env-letter" id="env-letter">
+              <div class="env-letter-inner">
+                <span class="env-letter-ornament" aria-hidden="true">✦ ❁ ✦</span>
+                <h3 class="env-letter-title">أمنيتي لكِ</h3>
+                <p id="secret-message" class="secret-message"></p>
+                <span class="env-letter-sign" id="env-letter-sign">— بكل حبّي</span>
+              </div>
+            </div>
+            <div class="env-front" aria-hidden="true"></div>
+            <div class="env-flap" aria-hidden="true"></div>
+            <div class="env-seal" aria-hidden="true">❤</div>
+          </div>
+        </div>
+
+        <div class="envelope-actions">
+          <button id="open-envelope" class="btn btn-primary" type="button">
+            <span class="btn-glow" aria-hidden="true"></span>
+            <span class="btn-label">افتح المفاجأة</span>
+          </button>
+          <button id="close-envelope" class="btn btn-text is-hidden" type="button">أغلقي الرسالة ✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · معرض الذكريات -->
+    <section id="memories" class="section section-reveal" aria-labelledby="memories-title">
+      <div class="section-inner">
+        <span class="section-watermark" aria-hidden="true">٠٣</span>
+        <header class="section-header">
+          <span class="section-eyebrow">٠٣ / لحظاتٌ خالدة</span>
+          <h2 id="memories-title" class="section-title">ذكرياتنا الجميلة <span class="title-heart">♥</span></h2>
+          <div class="ornament-divider" aria-hidden="true"></div>
+          <p class="section-subtitle">مساحاتٌ للحظاتنا وحدنا — استبدليها بصوركِ متى شئتِ</p>
+        </header>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 08 · العدّ التنازلي -->
+    <section id="countdown" class="section section-reveal" aria-labelledby="countdown-title">
+      <div class="section-inner">
+        <span class="section-watermark" aria-hidden="true">٠٤</span>
+        <header class="section-header">
+          <span class="section-eyebrow">٠٤ / الانتظار</span>
+          <h2 id="countdown-title" class="section-title">حتى نبدأ فصلاً جديداً <span class="title-heart">✦</span></h2>
+          <div class="ornament-divider" aria-hidden="true"></div>
+          <p class="section-subtitle" id="countdown-note">العدّ التنازلي إلى الأول من يناير</p>
+        </header>
+        <div class="countdown-card glass-card">
+          <span class="frame-corner frame-tl" aria-hidden="true"></span>
+          <span class="frame-corner frame-tr" aria-hidden="true"></span>
+          <span class="frame-corner frame-bl" aria-hidden="true"></span>
+          <span class="frame-corner frame-br" aria-hidden="true"></span>
+          <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off">
+            <div class="count-box"><span class="count-value" id="cd-days">٠٠</span><span class="count-label">أيام</span></div>
+            <span class="count-sep" aria-hidden="true">:</span>
+            <div class="count-box"><span class="count-value" id="cd-hours">٠٠</span><span class="count-label">ساعات</span></div>
+            <span class="count-sep" aria-hidden="true">:</span>
+            <div class="count-box"><span class="count-value" id="cd-minutes">٠٠</span><span class="count-label">دقائق</span></div>
+            <span class="count-sep" aria-hidden="true">:</span>
+            <div class="count-box"><span class="count-value" id="cd-seconds">٠٠</span><span class="count-label">ثوانٍ</span></div>
+          </div>
+          <p id="countdown-celebration" class="countdown-celebration is-hidden">✦ كل عام وأنتِ بخير يا حبيبتي! ✦</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · الألعاب النارية -->
+    <section id="celebrate" class="section section-reveal" aria-labelledby="celebrate-title">
+      <div class="section-inner">
+        <span class="section-watermark" aria-hidden="true">٠٥</span>
+        <header class="section-header">
+          <span class="section-eyebrow">٠٥ / لنُضئ السماء</span>
+          <h2 id="celebrate-title" class="section-title">لنحتفل معاً <span class="title-heart">✦</span></h2>
+          <div class="ornament-divider" aria-hidden="true"></div>
+          <p class="section-subtitle">كل شرارةٍ أمنيةٌ صغيرة لكِ</p>
+        </header>
+
+        <div id="fireworks-stage" class="fireworks-stage" role="button" tabindex="0" aria-label="المسّي أي مكان في السماء لإطلاق الألعاب النارية">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="stage-ornament" aria-hidden="true"></div>
+          <p class="stage-hint">✦ المسّي أي مكان في السماء ✦</p>
+          <div id="celebration-text" class="celebration-text" aria-live="polite">
+            <span class="celebration-small">لأقرب الناس إلى قلبي</span>
+            <span class="celebration-big">كل عام وأنتِ بخير يا حبيبتي</span>
+            <span class="celebration-heart">♥</span>
+          </div>
+        </div>
+
+        <div class="celebrate-actions">
+          <button id="celebrate-button" class="btn btn-primary" type="button">
+            <span class="btn-glow" aria-hidden="true"></span>
+            <span class="btn-label">احتفلي معي <span aria-hidden="true">✦</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · الختام: قلب من النجوم -->
+    <section id="finale" class="section finale" aria-labelledby="finale-title">
+      <div class="finale-head">
+        <span class="section-eyebrow">٠٦ / الختام</span>
+        <h2 id="finale-title" class="section-title">قلبٌ من نجوم <span class="title-heart">✦</span></h2>
+        <div class="ornament-divider" aria-hidden="true"></div>
+        <p class="section-subtitle">شاهديها وهي تجد طريقها إليكِ</p>
+      </div>
+
+      <div class="heart-stage" id="heart-stage">
+        <canvas id="heart-canvas" aria-hidden="true"></canvas>
+        <div class="heart-glow" aria-hidden="true"></div>
+        <div class="heart-overlay">
+          <p id="heart-message" class="heart-message">أنتِ أجمل ما في كل عام <span>♥</span></p>
+        </div>
+      </div>
+
+      <div class="finale-quote">
+        <div class="ornament-divider" aria-hidden="true"></div>
+        <p id="finale-quote">كل عامٍ جميلٌ بذاته، لكن وجودكِ في حياتي يجعله سحرياً.<br />أحبّكِ يا حبيبتي. ♥</p>
+        <button id="replay-heart" class="btn btn-ghost" type="button">أعيدي السحر <span aria-hidden="true">✦</span></button>
+      </div>
+
+      <div id="forever" class="forever">
+        <p class="forever-line" aria-hidden="true">✦ ❁ ✦</p>
+        <p class="forever-text">الأبد يبدأ بكِ.</p>
+        <div class="ornament-divider" aria-hidden="true"></div>
+        <p class="forever-small">كل عام وأنتِ بخير يا حبيبتي. دائماً. ♥</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-heart" aria-hidden="true">❦</p>
+      <p>صُنع بكلّ الحبّ، من أجلكِ يا <span id="footer-recipient">حبيبتي</span></p>
+      <p class="footer-sign">— <span id="sender-name">مُحبّكِ</span></p>
+      <p class="footer-note">كونٌ صغير، بُني يداً بيد، لأجلكِ وحدكِ ✦</p>
+    </footer>
+  </main>
+
+  <!-- ============ 11 · مشغّل الموسيقى ============ -->
+  <div id="music-player" class="music-player" aria-label="أدوات التحكم بالموسيقى">
+    <button id="music-play" class="music-icon-btn" type="button" aria-label="تشغيل الموسيقى" title="تشغيل / إيقاف">
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+    </button>
+    <div class="music-info">
+      <span class="music-bars" id="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div class="music-text">
+        <span id="music-title" class="music-title">ليلٌ هادئ</span>
+        <span id="music-status" class="music-status">الموسيقى متوقّفة</span>
+      </div>
+    </div>
+    <input id="music-volume" class="music-volume" type="range" min="0" max="100" value="30" aria-label="مستوى الصوت" />
+    <button id="music-mute" class="music-icon-btn" type="button" aria-label="كتم الصوت" title="كتم / إلغاء الكتم">
+      <svg class="icon-volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-1.8-3v6a3.5 3.5 0 0 0 1.8-3z" /></svg>
+      <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm13.6 3 2.2-2.2-1.1-1.1-2.2 2.2-2.2-2.2-1.1 1.1 2.2 2.2-2.2 2.2 1.1 1.1 2.2-2.2 2.2 2.2 1.1-1.1-2.2-2.2z" /></svg>
+    </button>
+  </div>
+
+  <!-- ============ 12 · الإعدادات ============ -->
+  <button id="settings-toggle" class="settings-toggle" type="button" aria-label="فتح إعدادات التجربة" aria-expanded="false" aria-controls="settings-panel" title="إعدادات التجربة">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm8.4-2.6.1-1.2-.1-1.2 2-1.5-2-3.4-2.4 1a8.7 8.7 0 0 0-2-1.2L15.6 3h-4l-.4 2.4c-.7.3-1.4.7-2 1.2l-2.4-1-2 3.4 2 1.5-.1 1.2.1 1.2-2 1.5 2 3.4 2.4-1c.6.5 1.3.9 2 1.2l.4 2.4h4l.4-2.4c.7-.3 1.4-.7 2-1.2l2.4 1 2-3.4-2-1.5z" /></svg>
+  </button>
+
+  <aside id="settings-panel" class="settings-panel" aria-label="إعدادات التجربة" aria-hidden="true">
+    <div class="settings-head">
+      <h2>اجعليها على مزاجكِ <span>✦</span></h2>
+      <button id="settings-close" class="settings-close" type="button" aria-label="إغلاق الإعدادات">✕</button>
+    </div>
+    <p class="settings-intro">اضبطي السحر كما تحبّين. كل شيءٍ محفوظ لزيارتكِ القادمة.</p>
+
+    <div class="settings-group">
+      <h3>الأجواء</h3>
+      <label class="switch-row"><span>تساقط الثلج</span><input type="checkbox" id="set-snow" checked /><span class="switch" aria-hidden="true"></span></label>
+      <label class="switch-row"><span>الجزيئات المتطايرة</span><input type="checkbox" id="set-particles" checked /><span class="switch" aria-hidden="true"></span></label>
+      <label class="switch-row"><span>موسيقى الخلفية</span><input type="checkbox" id="set-music" checked /><span class="switch" aria-hidden="true"></span></label>
+      <label class="switch-row"><span>المؤثّرات الصوتية</span><input type="checkbox" id="set-sfx" checked /><span class="switch" aria-hidden="true"></span></label>
+      <label class="switch-row"><span>تقليل الحركة</span><input type="checkbox" id="set-reduce-motion" /><span class="switch" aria-hidden="true"></span></label>
+    </div>
+
+    <div class="settings-group">
+      <h3>المظهر</h3>
+      <div class="theme-choices" role="group" aria-label="لون المظهر">
+        <button class="theme-choice is-selected" data-theme-choice="purple" type="button" aria-pressed="true"><span class="theme-swatch swatch-purple"></span>ليلةٌ بنفسجية</button>
+        <button class="theme-choice" data-theme-choice="pink" type="button" aria-pressed="false"><span class="theme-swatch swatch-pink"></span>ورديٌّ حالِم</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h3>اللغة</h3>
+      <p class="settings-lang-note">كل النصوص بالعربية، بخطٍّ عربيّ أصيل واتجاه من اليمين إلى اليسار.</p>
+    </div>
+
+    <p class="settings-foot">الثلج يتساقط في كل مشهد ✧</p>
+  </aside>
+  <div id="settings-backdrop" class="settings-backdrop" aria-hidden="true"></div>
+
+  <!-- ============ أدوات عائمة ============ -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" /></svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
